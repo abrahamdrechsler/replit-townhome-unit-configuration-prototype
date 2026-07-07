@@ -1,0 +1,98 @@
+Product Requirements Document (PRD)
+Project: Unit Configurator (Replit)
+Author: [Your Name]
+Date: [Today’s Date]
+
+1. Overview
+The Unit Configurator is a visual tool built within Replit that allows users to define modular unit types (e.g., townhome units) and assemble them into linear building configurations on a 2D canvas. Each unit is represented as a rectangle whose dimensions map directly to a 1ft-by-1ft canvas grid. Users can manage unit types via a right inspector, assemble configurations via a left inspector, and visualize the output in the center canvas.
+
+2. Purpose / Intent
+This tool enables designers or developers to rapidly prototype spatial configurations of repeatable units, such as homes or modular rooms. It provides:
+
+A visual way to define and assign unit types.
+
+Grid-based alignment to enforce real-world accuracy (in feet).
+
+Configuration presets that can be saved and reused.
+
+Visual feedback when configurations reference missing (deleted) units.
+
+This is not an AI-assisted tool or a CAD replacement—it’s a lightweight, focused configurator built for clarity, speed, and experimentation.
+
+3. Core Features
+🧱 Unit Catalog (Right Inspector)
+Create/edit/delete units, each with:
+
+Name (e.g., "A")
+
+Color (hex or swatch)
+
+Width in feet (whole numbers only)
+
+Length in feet (whole numbers only)
+
+Edit or delete existing units.
+
+Deletion triggers a warning if units are in use, but user can confirm delete.
+
+Deleted units used in configurations are replaced with a ghost unit:
+
+Size: 20' wide by 40' long
+
+Style: Transparent grey fill with a dashed outline
+
+🏘️ Unit Configuration (Left Inspector)
+Specify number of unit spots (1–10).
+
+Assign a unit to each spot from the catalog (e.g., ABAB).
+
+If no unit assigned, auto-fill with ghost unit.
+
+Preset Panel at the bottom:
+
+Save current configuration
+
+Load saved configurations
+
+When loading, any missing unit types are replaced by a ghost unit
+
+🖼️ 2D Canvas (Center)
+Canvas displays a 1ft-by-1ft grid.
+
+Units are rendered as colored rectangles, sized proportionally (width × length).
+
+Each unit shows its name letter centered inside the rectangle.
+
+Units are drawn left to right, with front edge aligned to a common horizontal baseline.
+
+If unit lengths differ, the backs of the units can vary in height (Y).
+
+Units are adjacent, with no spacing between them.
+
+Ghost units appear visibly different (transparent/dashed).
+
+Future functionality will support drag-and-drop repositioning, especially vertical alignment.
+
+4. User Interface Layout
+
+Section	Purpose
+Left Inspector	Define building size (1–10 units), assign catalog units, save/load presets
+Center Canvas	Visualize configuration on a 2D grid in whole-foot units
+Right Inspector	Create, edit, and delete unit types in the catalog
+5. Functional Requirements
+
+ID	Requirement
+R1	Users can create/edit/delete unit types with name, color, width, and length (in feet)
+R2	Canvas displays a 1ft x 1ft grid, aligned to unit sizes
+R3	Configurations allow 1–10 unit slots, drawn side-by-side on a horizontal line
+R4	Units with longer length extend vertically (backward), front edge stays aligned
+R5	Units are shown as colored rectangles with a centered label
+R6	Ghost units appear when slots are unassigned or units are deleted
+R7	Deleting a unit type gives a warning if it’s used in configurations
+R8	Presets store configuration size and unit assignments
+R9	Loading a preset substitutes ghost units where unit types are missing
+R10	Future: Users can drag units vertically to adjust bottom alignment
+6. Non-Goals
+❌ No AI generation, suggestion, or automation
+
+❌ No need for exporting configurations to files or images
